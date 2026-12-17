@@ -32,6 +32,8 @@ jobs:
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
               <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+              <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
               <application
                   android:allowBackup="true"
@@ -45,40 +47,211 @@ jobs:
                           <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
+
+                  <service
+                      android:name=".WalletNotificationListener"
+                      android:label="TripSpend Wallet Listener"
+                      android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.service.notification.NotificationListenerService" />
+                      </intent-filter>
+                  </service>
               </application>
           </manifest>
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/idan/tripspend/WalletNotificationListener.kt
+          package com.idan.tripspend
+
+          import android.service.notification.NotificationListenerService
+          import android.service.notification.StatusBarNotification
+
+          class WalletNotificationListener : NotificationListenerService() {
+              override fun onNotificationPosted(sbn: StatusBarNotification?) {
+                  try {
+                      sbn ?: return
+                      val pkg = sbn.packageName?.lowercase() ?: ""
+                      val extras = sbn.notification?.extras ?: return
+                      val title = extras.getCharSequence("android.title")?.toString() ?: ""
+                      val text = extras.getCharSequence("android.text")?.toString() ?: ""
+                      val bigText = extras.getCharSequence("android.bigText")?.toString() ?: ""
+                      val body = if (bigText.isNotEmpty()) bigText else text
+                      val combined = "$title $body".lowercase()
+                      val isWalletRelated = pkg.contains("wallet") ||
+                          pkg.contains("pay") ||
+                          combined.contains("wallet") ||
+                          combined.contains("שילמת") ||
+                          combined.contains("חיוב") ||
+                          combined.contains("כרטיס") ||
+                          combined.contains("₪") ||
+                          combined.contains("$") ||
+                          combined.contains("₫")
+
+                      if (isWalletRelated && (title.isNotEmpty() || body.isNotEmpty())) {
+                          MainActivity.activeInstance?.deliverNotificationToWeb(body, title)
+                      }
+                  } catch (_: Exception) {
+                  }
+              }
+          }
           EOF
 
           cat << 'EOF' > app/src/main/java/com/idan/tripspend/MainActivity.kt
           package com.idan.tripspend
 
+          import android.Manifest
+          import android.content.Context
+          import android.content.pm.PackageManager
+          import android.location.Location
+          import android.location.LocationListener
+          import android.location.LocationManager
+          import android.os.Build
           import android.os.Bundle
           import android.webkit.GeolocationPermissions
+          import android.webkit.JavascriptInterface
           import android.webkit.WebChromeClient
           import android.webkit.WebSettings
           import android.webkit.WebView
           import android.webkit.WebViewClient
           import androidx.appcompat.app.AppCompatActivity
+          import androidx.core.app.ActivityCompat
+          import androidx.core.content.ContextCompat
 
           class MainActivity : AppCompatActivity() {
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  val wv = WebView(this)
-                  wv.settings.javaScriptEnabled = true
-                  wv.settings.domStorageEnabled = true
-                  wv.settings.allowFileAccess = true
-                  wv.settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
-                  wv.webViewClient = WebViewClient()
-                  wv.webChromeClient = object : WebChromeClient() {
-                      override fun onGeolocationPermissionsShowPrompt(
-                          origin: String?,
-                          callback: GeolocationPermissions.Callback?
-                      ) {
-                          callback?.invoke(origin, true, false)
+              companion object {
+                  var activeInstance: MainActivity? = null
+              }
+
+              private var webView: WebView? = null
+              private var locationManager: LocationManager? = null
+              private var lastLat: Double = 0.0
+              private var lastLng: Double = 0.0
+
+              private val locationListener = object : LocationListener {
+                  override fun onLocationChanged(loc: Location) {
+                      lastLat = loc.latitude
+                      lastLng = loc.longitude
+                      val acc = if (loc.hasAccuracy()) loc.accuracy else 20f
+                      val spd = if (loc.hasSpeed()) loc.speed else 0f
+                      val ts = loc.time
+                      runOnUiThread {
+                          webView?.evaluateJavascript(
+                              "if (window.TripSpendNativeBridge && window.TripSpendNativeBridge.onNativeLocationSample) { window.TripSpendNativeBridge.onNativeLocationSample(${loc.latitude}, ${loc.longitude}, $acc, $spd, $ts); }",
+                              null
+                          )
                       }
                   }
-                  wv.loadUrl("file:///android_asset/index.html")
-                  setContentView(wv)
+
+                  override fun onProviderEnabled(provider: String) {}
+                  override fun onProviderDisabled(provider: String) {}
+                  @Deprecated("Deprecated in Android")
+                  override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+              }
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  activeInstance = this
+
+                  try {
+                      val wv = WebView(this)
+                      wv.settings.javaScriptEnabled = true
+                      wv.settings.domStorageEnabled = true
+                      wv.settings.allowFileAccess = true
+                      wv.settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                      wv.addJavascriptInterface(NativeBridge(), "TripSpendNative")
+                      wv.webViewClient = WebViewClient()
+                      wv.webChromeClient = object : WebChromeClient() {
+                          override fun onGeolocationPermissionsShowPrompt(
+                              origin: String?,
+                              callback: GeolocationPermissions.Callback?
+                          ) {
+                              callback?.invoke(origin, true, false)
+                          }
+                      }
+                      wv.loadUrl("file:///android_asset/index.html")
+                      webView = wv
+                      setContentView(wv)
+                  } catch (_: Exception) {
+                  }
+
+                  requestRuntimePermissionsIfNeeded()
+                  startLocationUpdatesSafely()
+              }
+
+              private fun requestRuntimePermissionsIfNeeded() {
+                  try {
+                      val perms = mutableListOf(
+                          Manifest.permission.ACCESS_FINE_LOCATION,
+                          Manifest.permission.ACCESS_COARSE_LOCATION
+                      )
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                          perms.add(Manifest.permission.POST_NOTIFICATIONS)
+                      }
+                      val missing = perms.filter {
+                          ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
+                      }
+                      if (missing.isNotEmpty()) {
+                          ActivityCompat.requestPermissions(this, missing.toTypedArray(), 1001)
+                      }
+                  } catch (_: Exception) {
+                  }
+              }
+
+              private fun startLocationUpdatesSafely() {
+                  try {
+                      val hasFine = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                      val hasCoarse = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                      if (!hasFine && !hasCoarse) return
+
+                      val lm = getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return
+                      locationManager = lm
+                      if (lm.allProviders.contains(LocationManager.GPS_PROVIDER)) {
+                          lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 5000L, 5f, locationListener)
+                          lm.getLastKnownLocation(LocationManager.GPS_PROVIDER)?.let { locationListener.onLocationChanged(it) }
+                      }
+                      if (lm.allProviders.contains(LocationManager.NETWORK_PROVIDER)) {
+                          lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 8000L, 10f, locationListener)
+                      }
+                  } catch (_: Exception) {
+                  }
+              }
+
+              fun deliverNotificationToWeb(text: String, title: String) {
+                  try {
+                      val amountMatch = Regex("""([0-9]+(?:[.,][0-9]+)?)""").find(text)?.value ?: "0"
+                      val amountNum = amountMatch.replace(",", "").toDoubleOrNull() ?: 0.0
+                      val safeText = text.replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ").replace("\r", " ")
+                      val safeTitle = title.replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ").replace("\r", " ")
+                      runOnUiThread {
+                          webView?.evaluateJavascript(
+                              "if (window.TripSpendNativeBridge && window.TripSpendNativeBridge.onNativeNotification) { window.TripSpendNativeBridge.onNativeNotification('$safeText', $lastLat, $lastLng, '$safeTitle', $amountNum); }",
+                              null
+                          )
+                      }
+                  } catch (_: Exception) {
+                  }
+              }
+
+              override fun onDestroy() {
+                  try {
+                      locationManager?.removeUpdates(locationListener)
+                  } catch (_: Exception) {
+                  }
+                  if (activeInstance === this) {
+                      activeInstance = null
+                  }
+                  super.onDestroy()
+              }
+
+              inner class NativeBridge {
+                  @JavascriptInterface
+                  fun requestGPS() {
+                      runOnUiThread {
+                          requestRuntimePermissionsIfNeeded()
+                          startLocationUpdatesSafely()
+                      }
+                  }
               }
           }
           EOF
@@ -868,6 +1041,7 @@ jobs:
               function updateMapRouteStatsUI() { const s = getActiveTrip()?.routeStats || { totalMeters: 0, walkMeters: 0, driveMeters: 0 }; document.getElementById('map-stat-total-km').textContent = (s.totalMeters / 1000).toFixed(2); document.getElementById('map-stat-walk-km').textContent = (s.walkMeters / 1000).toFixed(2); document.getElementById('map-stat-drive-km').textContent = (s.driveMeters / 1000).toFixed(2); }
               function recordGPSRoutePoint(lat, lng, accuracy = 25, speedMps = null, timestamp = null) {
                 if (!nativeApkPrefs.locationPermEnabled || accuracy > 120) return; const tr = getActiveTrip(); if (!tr) return;
+                state.liveGPS = { lat: Number(lat), lng: Number(lng) };
                 tr.routeTrack = tr.routeTrack || []; tr.routeMeta = tr.routeMeta || []; tr.routeStats = tr.routeStats || { totalMeters: 0, walkMeters: 0, driveMeters: 0 };
                 const ts = timestamp || Date.now(), last = tr.routeTrack[tr.routeTrack.length - 1];
                 if (last) { const dist = haversineMeters(last[1], last[0], lat, lng); if (dist < 8) return; const kmh = speedMps != null ? speedMps * 3.6 : 0; if (kmh <= 200) { tr.routeStats.totalMeters += dist; if (kmh >= 12) tr.routeStats.driveMeters += dist; else tr.routeStats.walkMeters += dist; } }
@@ -1081,8 +1255,10 @@ jobs:
               function flyToMapExpense(lng, lat) { if (!usingFallbackMap && mbMap) mbMap.flyTo({ center: [lng, lat], zoom: 16 }); else lfMap?.setView([lat, lng], 16); }
               function fitMapToAllExpenses() { const c = (getActiveTrip()?.expenses || []).find(e => typeof e.lat === 'number'); if (c) flyToMapExpense(c.lng, c.lat); }
               function startLiveGPSTracking(centerNow = false) {
-                if (!nativeApkPrefs.locationPermEnabled || !navigator.geolocation) return;
-                if (centerNow) navigator.geolocation.getCurrentPosition(p => { recordGPSRoutePoint(p.coords.latitude, p.coords.longitude, p.coords.accuracy, p.coords.speed, p.timestamp); flyToMapExpense(p.coords.longitude, p.coords.latitude); });
+                if (!nativeApkPrefs.locationPermEnabled) return;
+                try { if (window.TripSpendNative && typeof window.TripSpendNative.requestGPS === 'function') window.TripSpendNative.requestGPS(); } catch {}
+                if (!navigator.geolocation) return;
+                if (centerNow) navigator.geolocation.getCurrentPosition(p => { recordGPSRoutePoint(p.coords.latitude, p.coords.longitude, p.coords.accuracy, p.coords.speed, p.timestamp); flyToMapExpense(p.coords.longitude, p.coords.latitude); }, () => {}, { enableHighAccuracy: true });
                 if (gpsWatchId === null) gpsWatchId = navigator.geolocation.watchPosition(p => recordGPSRoutePoint(p.coords.latitude, p.coords.longitude, p.coords.accuracy, p.coords.speed, p.timestamp), () => {}, { enableHighAccuracy: true });
               }
               function stopLiveGPSTracking() { if (gpsWatchId !== null && navigator.geolocation) { navigator.geolocation.clearWatch(gpsWatchId); gpsWatchId = null; } }
