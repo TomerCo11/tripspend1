@@ -55,15 +55,18 @@ jobs:
                   setContentView(wv)
               }
 
+              fun dispatchJs(js: String) {
+                  runOnUiThread {
+                      webView?.evaluateJavascript(js, null)
+                  }
+              }
+
               fun deliverNotificationToWeb(text: String, title: String) {
                   val safeText = text.replace("'", "\\'").replace("\n", " ")
                   val safeTitle = title.replace("'", "\\'").replace("\n", " ")
-                  runOnUiThread {
-                      webView?.evaluateJavascript(
-                          "if (window.TripSpendNativeBridge && window.TripSpendNativeBridge.onNativeNotification) { window.TripSpendNativeBridge.onNativeNotification('$safeText', 0, 0, '$safeTitle'); }",
-                          null
-                      )
-                  }
+                  dispatchJs(
+                      "if (window.TripSpendNativeBridge && window.TripSpendNativeBridge.onNativeNotification) { window.TripSpendNativeBridge.onNativeNotification('$safeText', 0, 0, '$safeTitle'); }"
+                  )
               }
 
               override fun onDestroy() {
@@ -108,7 +111,7 @@ jobs:
           </head>
           <body>
             <h2>TripSpend פעיל</h2>
-            <div class="card" id="status">האפליקציה עלתה בהצלחה. ממתין להתראות...</div>
+            <div class="card" id="status">האפליקציה עלתה בהצלחה. ממתין למיקום והתראות...</div>
             <script>
               window.TripSpendNativeBridge = {
                 onNativeLocationSample: function(lat, lng, acc, speed, ts) {
