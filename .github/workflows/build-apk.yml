@@ -24,6 +24,29 @@ jobs:
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/values
 
+          rm -f app/src/main/java/com/idan/tripspend/*.kt
+
+          cat << 'EOF' > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+
+              <application
+                  android:allowBackup="true"
+                  android:label="TripSpend"
+                  android:theme="@style/Theme.TripSpend">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
           cat << 'EOF' > app/src/main/java/com/idan/tripspend/MainActivity.kt
           package com.idan.tripspend
 
@@ -34,16 +57,8 @@ jobs:
           import androidx.appcompat.app.AppCompatActivity
 
           class MainActivity : AppCompatActivity() {
-              companion object {
-                  var activeInstance: MainActivity? = null
-              }
-
-              private var webView: WebView? = null
-
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
-                  activeInstance = this
-
                   val wv = WebView(this)
                   wv.settings.javaScriptEnabled = true
                   wv.settings.domStorageEnabled = true
@@ -51,48 +66,7 @@ jobs:
                   wv.settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
                   wv.webViewClient = WebViewClient()
                   wv.loadUrl("file:///android_asset/index.html")
-                  webView = wv
                   setContentView(wv)
-              }
-
-              fun dispatchJs(js: String) {
-                  runOnUiThread {
-                      webView?.evaluateJavascript(js, null)
-                  }
-              }
-
-              fun deliverNotificationToWeb(text: String, title: String) {
-                  val safeText = text.replace("'", "\\'").replace("\n", " ")
-                  val safeTitle = title.replace("'", "\\'").replace("\n", " ")
-                  dispatchJs(
-                      "if (window.TripSpendNativeBridge && window.TripSpendNativeBridge.onNativeNotification) { window.TripSpendNativeBridge.onNativeNotification('$safeText', 0, 0, '$safeTitle'); }"
-                  )
-              }
-
-              override fun onDestroy() {
-                  if (activeInstance === this) {
-                      activeInstance = null
-                  }
-                  super.onDestroy()
-              }
-          }
-          EOF
-
-          cat << 'EOF' > app/src/main/java/com/idan/tripspend/WalletNotificationListener.kt
-          package com.idan.tripspend
-
-          import android.service.notification.NotificationListenerService
-          import android.service.notification.StatusBarNotification
-
-          class WalletNotificationListener : NotificationListenerService() {
-              override fun onNotificationPosted(sbn: StatusBarNotification?) {
-                  sbn ?: return
-                  val extras = sbn.notification?.extras ?: return
-                  val title = extras.getCharSequence("android.title")?.toString() ?: ""
-                  val text = extras.getCharSequence("android.text")?.toString() ?: ""
-                  if (title.isNotEmpty() || text.isNotEmpty()) {
-                      MainActivity.activeInstance?.deliverNotificationToWeb(text, title)
-                  }
               }
           }
           EOF
@@ -110,18 +84,8 @@ jobs:
             </style>
           </head>
           <body>
-            <h2>TripSpend פעיל</h2>
-            <div class="card" id="status">האפליקציה עלתה בהצלחה. ממתין למיקום והתראות...</div>
-            <script>
-              window.TripSpendNativeBridge = {
-                onNativeLocationSample: function(lat, lng, acc, speed, ts) {
-                  document.getElementById('status').innerText = 'מיקום אחרון: ' + lat.toFixed(5) + ', ' + lng.toFixed(5);
-                },
-                onNativeNotification: function(text, lat, lng, title) {
-                  document.getElementById('status').innerText = 'התראה: ' + title + ' - ' + text;
-                }
-              };
-            </script>
+            <h2>TripSpend נפתח בהצלחה</h2>
+            <div class="card">האפליקציה עולה בלי קריסה. מכאן נוכל להחזיר בהדרגה את המיקום וההתראות.</div>
           </body>
           </html>
           EOF
