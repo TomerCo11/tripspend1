@@ -21,6 +21,13 @@ jobs:
       - name: Setup Android SDK & Gradle Wrapper
         run: |
           mkdir -p app/src/main/java/com/idan/tripspend
+
+          cat << 'EOF' > gradle.properties
+          android.useAndroidX=true
+          android.enableJetifier=true
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          EOF
+
           cat << 'EOF' > settings.gradle
           rootProject.name = "TripSpend"
           include ':app'
