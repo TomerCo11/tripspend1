@@ -24,6 +24,30 @@ jobs:
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/values
 
+          cat << 'EOF' > app/src/main/java/com/idan/tripspend/MainActivity.kt
+          package com.idan.tripspend
+
+          import android.os.Bundle
+          import android.webkit.WebSettings
+          import android.webkit.WebView
+          import android.webkit.WebViewClient
+          import androidx.appcompat.app.AppCompatActivity
+
+          class MainActivity : AppCompatActivity() {
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  val webView = WebView(this)
+                  webView.settings.javaScriptEnabled = true
+                  webView.settings.domStorageEnabled = true
+                  webView.settings.allowFileAccess = true
+                  webView.settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                  webView.webViewClient = WebViewClient()
+                  webView.loadUrl("file:///android_asset/index.html")
+                  setContentView(webView)
+              }
+          }
+          EOF
+
           cat << 'EOF' > app/src/main/assets/index.html
           <!DOCTYPE html>
           <html lang="he" dir="rtl">
@@ -37,18 +61,8 @@ jobs:
             </style>
           </head>
           <body>
-            <h2>TripSpend פעיל</h2>
-            <div class="card" id="status">ממתין לנתוני מיקום והתראות...</div>
-            <script>
-              window.TripSpendNativeBridge = {
-                onNativeLocationSample: function(lat, lng, acc, speed, ts) {
-                  document.getElementById('status').innerText = 'מיקום אחרון: ' + lat.toFixed(5) + ', ' + lng.toFixed(5);
-                },
-                onNativeNotification: function(text, lat, lng, title) {
-                  document.getElementById('status').innerText = 'התראה: ' + text;
-                }
-              };
-            </script>
+            <h2>TripSpend נפתח בהצלחה</h2>
+            <div class="card">ה-MainActivity המינימלי עובד בלי קריסה בפתיחה.</div>
           </body>
           </html>
           EOF
