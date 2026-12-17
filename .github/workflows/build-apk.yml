@@ -24,36 +24,34 @@ jobs:
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/values
 
-          if [ ! -f app/src/main/assets/index.html ]; then
-            cat << 'EOF' > app/src/main/assets/index.html
-            <!DOCTYPE html>
-            <html lang="he" dir="rtl">
-            <head>
-              <meta charset="UTF-8" />
-              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-              <title>TripSpend</title>
-              <style>
-                body { font-family: sans-serif; background: #111827; color: #f9fafb; padding: 24px; }
-                .card { background: #1f2937; border-radius: 12px; padding: 16px; margin-top: 12px; }
-              </style>
-            </head>
-            <body>
-              <h2>TripSpend פעיל</h2>
-              <div class="card" id="status">ממתין לנתוני מיקום והתראות...</div>
-              <script>
-                window.TripSpendNativeBridge = {
-                  onNativeLocationSample: function(lat, lng, acc, speed, ts) {
-                    document.getElementById('status').innerText = 'מיקום אחרון: ' + lat.toFixed(5) + ', ' + lng.toFixed(5);
-                  },
-                  onNativeNotification: function(text, lat, lng, title) {
-                    document.getElementById('status').innerText = 'התראה: ' + text;
-                  }
-                };
-              </script>
-            </body>
-            </html>
-            EOF
-          fi
+          cat << 'EOF' > app/src/main/assets/index.html
+          <!DOCTYPE html>
+          <html lang="he" dir="rtl">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>TripSpend</title>
+            <style>
+              body { font-family: sans-serif; background: #111827; color: #f9fafb; padding: 24px; }
+              .card { background: #1f2937; border-radius: 12px; padding: 16px; margin-top: 12px; }
+            </style>
+          </head>
+          <body>
+            <h2>TripSpend פעיל</h2>
+            <div class="card" id="status">ממתין לנתוני מיקום והתראות...</div>
+            <script>
+              window.TripSpendNativeBridge = {
+                onNativeLocationSample: function(lat, lng, acc, speed, ts) {
+                  document.getElementById('status').innerText = 'מיקום אחרון: ' + lat.toFixed(5) + ', ' + lng.toFixed(5);
+                },
+                onNativeNotification: function(text, lat, lng, title) {
+                  document.getElementById('status').innerText = 'התראה: ' + text;
+                }
+              };
+            </script>
+          </body>
+          </html>
+          EOF
 
           cat << 'EOF' > app/src/main/res/values/styles.xml
           <resources>
