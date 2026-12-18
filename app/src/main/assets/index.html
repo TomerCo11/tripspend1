@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -8,7 +9,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="application-name" content="TripSpend" />
-  <title>TripSpend v2.8.5 — ניהול תקציב טיולים חכם</title>
+  <meta name="tripspend-android-launcher-icon" content="watermarked_img_12965650626281233498.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='%23050b14'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='url(%23g)' stroke-width='4.5'/%3E%3Ccircle cx='32' cy='32' r='20.5' fill='none' stroke='url(%23g)' stroke-width='1.5' stroke-dasharray='1.2 3.3'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23fbbf24' stroke-width='2.2'/%3E%3Cpolygon points='32,9 36.2,16 27.8,16' fill='%23fbbf24'/%3E%3Cpolygon points='32,12 36,28 52,32 36,36 32,52 28,36 12,32 28,28' fill='%23fbbf24'/%3E%3Cpolygon points='20,20 30.5,29 44,20 35,30.5 44,44 33.5,35 20,44 29,33.5' fill='%23f59e0b' opacity='0.92'/%3E%3Ccircle cx='32' cy='32' r='4.2' fill='%23050b14' stroke='%23fbbf24' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='%23050b14'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='url(%23g)' stroke-width='4.5'/%3E%3Ccircle cx='32' cy='32' r='20.5' fill='none' stroke='url(%23g)' stroke-width='1.5' stroke-dasharray='1.2 3.3'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23fbbf24' stroke-width='2.2'/%3E%3Cpolygon points='32,9 36.2,16 27.8,16' fill='%23fbbf24'/%3E%3Cpolygon points='32,12 36,28 52,32 36,36 32,52 28,36 12,32 28,28' fill='%23fbbf24'/%3E%3Cpolygon points='20,20 30.5,29 44,20 35,30.5 44,44 33.5,35 20,44 29,33.5' fill='%23f59e0b' opacity='0.92'/%3E%3Ccircle cx='32' cy='32' r='4.2' fill='%23050b14' stroke='%23fbbf24' stroke-width='2'/%3E%3C/svg%3E" />
+  <title>TripSpend v2.8.7 — ניהול תקציב טיולים חכם</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet" />
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
@@ -45,8 +49,37 @@
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md glass-card rounded-3xl p-6 space-y-6 relative overflow-hidden">
       <div class="flex flex-col items-center text-center space-y-2">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/25 to-sky-500/15 border border-amber-400/45 flex items-center justify-center shadow-lg">
-          <svg class="w-7 h-7 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" class="text-sky-400"></circle><polygon points="12 6.5 14.5 12 12 17.5 9.5 12 12 6.5" fill="#fbbf24" stroke="none"></polygon></svg>
+        <div class="w-20 h-20 flex items-center justify-center" title="TripSpend Android Launcher Logo">
+          <svg class="w-full h-full" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="tsRingAuth" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563eb" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+              <linearGradient id="tsGoldAuth" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="55%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+            <!-- Outer blue-to-emerald compass ring -->
+            <circle cx="32" cy="32" r="27" stroke="url(#tsRingAuth)" stroke-width="4.5" />
+            <!-- Crisp dial tick marks -->
+            <circle cx="32" cy="32" r="22.5" stroke="url(#tsRingAuth)" stroke-width="2" stroke-dasharray="1.1 3.32" opacity="0.95" />
+            <!-- Inner subtle arc ticks -->
+            <circle cx="32" cy="32" r="11.5" stroke="url(#tsRingAuth)" stroke-width="1.2" stroke-dasharray="10 8" opacity="0.7" />
+            <!-- Gold inner ring -->
+            <circle cx="32" cy="32" r="17.5" stroke="url(#tsGoldAuth)" stroke-width="2.4" />
+            <!-- Top golden triangle pointer -->
+            <polygon points="32,8.5 36.2,16.5 27.8,16.5" fill="url(#tsGoldAuth)" />
+            <!-- 8-point golden compass star (secondary diagonal points) -->
+            <polygon points="20.5,20.5 30.5,29 43.5,20.5 35,30.5 43.5,43.5 33.5,35 20.5,43.5 29,33.5" fill="#f59e0b" opacity="0.92" />
+            <!-- 8-point golden compass star (primary cardinal points) -->
+            <polygon points="32,12.5 35.8,28.2 51.5,32 35.8,35.8 32,51.5 28.2,35.8 12.5,32 28.2,28.2" fill="url(#tsGoldAuth)" />
+            <!-- Center core -->
+            <circle cx="32" cy="32" r="4.6" fill="#050b14" stroke="#fbbf24" stroke-width="2" />
+            <circle cx="32" cy="32" r="1.8" fill="#fbbf24" />
+          </svg>
         </div>
         <div class="text-2xl font-black tracking-wider"><span class="text-white">TRIP</span><span class="text-amber-400">SPEND</span></div>
         <p class="text-xs text-slate-400 font-medium">TripSpend — ניהול תקציב טיולים חכם, התראות 06:00 ומוכן ל-APK</p>
@@ -70,8 +103,29 @@
     <header class="sticky top-0 z-40 px-3 sm:px-5 py-2.5 pointer-events-none">
       <div class="max-w-lg mx-auto flex items-center justify-between gap-2 pointer-events-auto">
         <button type="button" onclick="closeTripDropdown(); switchTab('overview');" class="flex items-center gap-2 text-right shrink-0">
-          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400/20 to-sky-500/10 border border-amber-400/45 flex items-center justify-center">
-            <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" class="text-sky-400"></circle><polygon points="12 6.5 14.2 12 12 17.5 9.8 12 12 6.5" fill="#fbbf24" stroke="none"></polygon></svg>
+          <div class="w-10 h-10 flex items-center justify-center" title="TripSpend Logo">
+            <svg class="w-full h-full" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="tsRingHdr" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+                <linearGradient id="tsGoldHdr" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fde047" />
+                  <stop offset="55%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="27" stroke="url(#tsRingHdr)" stroke-width="4.5" />
+              <circle cx="32" cy="32" r="22.5" stroke="url(#tsRingHdr)" stroke-width="2" stroke-dasharray="1.1 3.32" opacity="0.95" />
+              <circle cx="32" cy="32" r="11.5" stroke="url(#tsRingHdr)" stroke-width="1.2" stroke-dasharray="10 8" opacity="0.7" />
+              <circle cx="32" cy="32" r="17.5" stroke="url(#tsGoldHdr)" stroke-width="2.4" />
+              <polygon points="32,8.5 36.2,16.5 27.8,16.5" fill="url(#tsGoldHdr)" />
+              <polygon points="20.5,20.5 30.5,29 43.5,20.5 35,30.5 43.5,43.5 33.5,35 20.5,43.5 29,33.5" fill="#f59e0b" opacity="0.92" />
+              <polygon points="32,12.5 35.8,28.2 51.5,32 35.8,35.8 32,51.5 28.2,35.8 12.5,32 28.2,28.2" fill="url(#tsGoldHdr)" />
+              <circle cx="32" cy="32" r="4.6" fill="#050b14" stroke="#fbbf24" stroke-width="2" />
+              <circle cx="32" cy="32" r="1.8" fill="#fbbf24" />
+            </svg>
           </div>
           <div class="leading-none">
             <div class="text-[15px] font-black tracking-wider"><span class="text-white">TRIP</span><span class="text-amber-400">SPEND</span></div>
@@ -250,7 +304,7 @@
             <button type="button" onclick="setMapCategoryFilter('transport')" id="map-cat-transport" class="px-2.5 py-1 rounded-full bg-[#081222]/88 border border-slate-700/80 text-slate-200 text-[10px] font-bold shrink-0">🚕 תחבורה</button>
             <button type="button" onclick="setMapCategoryFilter('attractions')" id="map-cat-attractions" class="px-2.5 py-1 rounded-full bg-[#081222]/88 border border-slate-700/80 text-slate-200 text-[10px] font-bold shrink-0">🎟️ אטרקציות</button>
             <button type="button" onclick="setMapCategoryFilter('shopping')" id="map-cat-shopping" class="px-2.5 py-1 rounded-full bg-[#081222]/88 border border-slate-700/80 text-slate-200 text-[10px] font-bold shrink-0">🛒 קניות</button>
-            <button type="button" id="btn-map-route" onclick="toggleMapRouteLine()" class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/45 text-rose-300 text-[10px] font-extrabold shrink-0">〰️ מסלול GPS</button>
+            <button type="button" id="btn-map-route" onclick="toggleMapRouteLine()" class="px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/45 text-sky-300 text-[10px] font-extrabold shrink-0">👁️ מסלול GPS</button>
             <button type="button" onclick="openRouteEditorModal()" class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-300 text-[10px] font-extrabold shrink-0">✏️ ערוך מסלול</button>
           </div>
         </div>
@@ -258,6 +312,10 @@
           <button type="button" onclick="centerMapOnLiveGPS()" title="המיקום החי שלי (GPS)" class="w-10 h-10 rounded-2xl bg-[#081222]/90 border border-slate-700/80 text-sky-400 flex items-center justify-center shadow-xl backdrop-blur-xl relative">
             <span id="gps-live-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#081222] animate-pulse"></span>
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3"></path><circle cx="12" cy="12" r="8"></circle></svg>
+          </button>
+          <button type="button" id="btn-map-theme-toggle" onclick="toggleMapTheme()" title="החלף בין מפה כהה למפה רגילה" class="w-10 h-10 rounded-2xl bg-[#081222]/90 border border-slate-700/80 text-amber-300 flex items-center justify-center shadow-xl backdrop-blur-xl text-base font-bold">☀️</button>
+          <button type="button" id="btn-map-route-eye" onclick="toggleMapRouteLine()" title="הסתר / הצג קו עקיבה GPS (ממשיך להקליט ברקע)" class="w-10 h-10 rounded-2xl bg-[#081222]/90 border border-sky-400/50 text-sky-400 flex items-center justify-center shadow-xl backdrop-blur-xl">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           </button>
         </div>
         <div class="absolute bottom-3 inset-x-3 z-20 max-w-lg mx-auto space-y-2">
@@ -276,8 +334,8 @@
         <div class="flex items-center justify-between"><h2 class="text-base font-black text-white">הגדרות טיול וחשבון</h2><button type="button" onclick="switchTab('overview')" class="px-3 py-1.5 rounded-xl inner-box text-xs font-bold text-sky-400">חזרה לסקירה ←</button></div>
 
         <div class="glass-card rounded-3xl p-4 space-y-3 border border-amber-400/35">
-          <div class="flex items-center justify-between"><h3 class="text-sm font-black text-white">מסלול אדום והתראות APK</h3><span id="apk-loc-status-badge" class="text-[10px] font-black text-rose-400">● קולט קו אדום</span></div>
-          <div class="inner-box rounded-2xl p-3 flex items-center justify-between"><div class="text-xs font-extrabold text-white">📍 הרשאת מיקום (קו אדום רציף)</div><input id="apk-perm-location" type="checkbox" checked onchange="setLocationPermissionToggle(this.checked)" class="w-5 h-5 accent-rose-500" /></div>
+          <div class="flex items-center justify-between"><h3 class="text-sm font-black text-white">מסלול GPS והתראות APK</h3><span id="apk-loc-status-badge" class="text-[10px] font-black text-sky-400">● קולט מסלול GPS</span></div>
+          <div class="inner-box rounded-2xl p-3 flex items-center justify-between"><div class="text-xs font-extrabold text-white">📍 הרשאת מיקום (מעקב GPS רציף)</div><input id="apk-perm-location" type="checkbox" checked onchange="setLocationPermissionToggle(this.checked)" class="w-5 h-5 accent-sky-500" /></div>
           <div class="inner-box rounded-2xl p-3 flex items-center justify-between"><div class="text-xs font-extrabold text-white">📩 הרשאת קליטת הודעות (Wallet APK)</div><input id="apk-perm-notif-listener" type="checkbox" checked onchange="setNotificationListenerToggle(this.checked)" class="w-5 h-5 accent-sky-500" /></div>
           <div class="inner-box rounded-2xl p-3 flex items-center justify-between"><div class="text-xs font-extrabold text-white">🔔 התראות מערכת (06:00, חריגה ושינויים)</div><input id="apk-perm-app-alerts" type="checkbox" checked onchange="setAppAlertsToggle(this.checked)" class="w-5 h-5 accent-emerald-500" /></div>
           <div class="grid grid-cols-2 gap-2 pt-1">
@@ -317,7 +375,21 @@
     <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#070f1d]/95 backdrop-blur-lg border-t border-slate-800/85 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
       <div class="max-w-lg mx-auto grid grid-cols-5 items-center text-center">
         <button type="button" onclick="switchTab('overview')" id="nav-overview" class="flex flex-col items-center justify-center gap-1 py-1 text-amber-400 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="tsRingNav" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563eb" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="27" stroke="url(#tsRingNav)" stroke-width="4.8" />
+            <circle cx="32" cy="32" r="22" stroke="url(#tsRingNav)" stroke-width="1.8" stroke-dasharray="1.1 3.3" opacity="0.9" />
+            <circle cx="32" cy="32" r="17" stroke="currentColor" stroke-width="2.4" />
+            <polygon points="32,8.5 36.2,16.5 27.8,16.5" fill="currentColor" />
+            <polygon points="20.5,20.5 30.5,29 43.5,20.5 35,30.5 43.5,43.5 33.5,35 20.5,43.5 29,33.5" fill="currentColor" opacity="0.88" />
+            <polygon points="32,12.5 35.8,28.2 51.5,32 35.8,35.8 32,51.5 28.2,35.8 12.5,32 28.2,28.2" fill="currentColor" />
+            <circle cx="32" cy="32" r="4.6" fill="#050b14" stroke="currentColor" stroke-width="2" />
+          </svg>
           <span class="text-[11px] font-bold">סקירה</span>
         </button>
         <button type="button" onclick="switchTab('journal')" id="nav-journal" class="flex flex-col items-center justify-center gap-1 py-1 text-slate-400 hover:text-slate-200 transition">
@@ -361,7 +433,24 @@
             <option value="attractions">🎟️ אטרקציות</option><option value="shopping">🛒 קניות וסופר</option><option value="health">💊 בריאות</option>
             <option value="entertainment">🍻 בילוי</option><option value="fees">🛂 עמלות</option>
           </select>
+          <input id="exp-amount" type="number" step="any" min="0.01" required oninput="updateSplitPreview()" placeholder="סכום" class="w-full px-3.5 py-2.5 rounded-xl inner-box text-sm font-bold text-white num" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
           <input id="exp-date" type="date" required class="w-full px-3 py-2.5 rounded-xl inner-box text-xs font-bold text-slate-200" />
+          <input id="exp-time" type="time" required class="w-full px-3 py-2.5 rounded-xl inner-box text-xs font-bold text-amber-300 num" title="שעת ההוצאה" />
+        </div>
+        <div id="exp-split-wrap" class="inner-box rounded-2xl p-3 space-y-2">
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span class="text-xs font-extrabold text-slate-200">חלק הוצאה לכמה ימים (למשל מלון)</span>
+            <input id="exp-split-toggle" type="checkbox" onchange="toggleSplitDaysUI()" class="w-4 h-4 accent-amber-400" />
+          </label>
+          <div id="exp-split-controls" class="hidden space-y-1.5 pt-1 border-t border-slate-700/60">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-400">מספר ימים לחלוקה:</span>
+              <input id="exp-split-days" type="number" min="2" max="90" value="2" oninput="updateSplitPreview()" class="w-20 px-2.5 py-1.5 rounded-xl bg-[#050b14] border border-amber-400/40 text-xs font-black text-amber-400 text-center num focus:outline-none" />
+            </div>
+            <div id="exp-split-preview" class="text-[11px] font-bold text-emerald-300 text-right num"></div>
+          </div>
         </div>
         <div class="relative">
           <div class="flex items-center gap-1.5">
@@ -379,10 +468,10 @@
   </div>
 
   <div id="route-editor-modal" class="fixed inset-0 z-[75] hidden bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-3">
-    <div class="w-full max-w-md glass-card rounded-3xl p-5 space-y-3.5 max-h-[88vh] flex flex-col border border-rose-400/35">
+    <div class="w-full max-w-md glass-card rounded-3xl p-5 space-y-3.5 max-h-[88vh] flex flex-col border border-sky-400/35">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <h3 class="text-base font-black text-white">עריכת מסלול GPS האדום</h3>
+          <h3 class="text-base font-black text-white">עריכת קו עקיבה GPS</h3>
           <p id="route-editor-summary" class="text-[11px] text-slate-400 num">0 נקודות • 0.00 ק״מ</p>
         </div>
         <button type="button" onclick="closeRouteEditorModal()" class="w-8 h-8 rounded-full inner-box text-slate-400 hover:text-white">✕</button>
@@ -530,6 +619,7 @@
         selectedDate: '2026-12-12',
         journalYear: 2026,
         journalMonth: 11,
+        mapTheme: 'dark',
         liveGPS: null,
         trips: [{
           id: 'trip_vietnam',
@@ -539,9 +629,9 @@
           ratePerILS: 6900,
           startDate: '2026-12-10',
           endDate: '2026-12-23',
-          routeTrack: [[105.8465, 21.0332], [105.8500, 21.0338], [105.8496, 21.0381]],
-          routeMeta: [{ ts: 1765353600000 }, { ts: 1765354200000 }, { ts: 1765354800000 }],
-          routeStats: { totalMeters: 1450, walkMeters: 1450, driveMeters: 0 },
+          routeTrack: [],
+          routeMeta: [],
+          routeStats: { totalMeters: 0, walkMeters: 0, driveMeters: 0 },
           tasks: [
             { id: 't1', text: 'להוציא ויזה אלקטרונית (e-Visa)', done: true },
             { id: 't2', text: 'ביטוח נסיעות לחו״ל', done: true },
@@ -560,7 +650,18 @@
     let state = (() => {
       try {
         const p = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (p && Array.isArray(p.trips) && p.trips.length) return p;
+        if (p && Array.isArray(p.trips) && p.trips.length) {
+          if (p.mapTheme !== 'light' && p.mapTheme !== 'dark') p.mapTheme = 'dark';
+          p.trips.forEach(tr => {
+            const rt = tr.routeTrack || [];
+            if (rt.length === 3 && rt[0][0] === 105.8465 && rt[1][0] === 105.8500 && rt[2][0] === 105.8496) {
+              tr.routeTrack = [];
+              tr.routeMeta = [];
+              tr.routeStats = { totalMeters: 0, walkMeters: 0, driveMeters: 0 };
+            }
+          });
+          return p;
+        }
       } catch {}
       return createDefaultState();
     })();
@@ -691,6 +792,12 @@
     }
 
     function getEffectiveTravelDateISO() { const s = new Date(Date.now() - 6 * 3600 * 1000); return `${s.getFullYear()}-${String(s.getMonth() + 1).padStart(2, '0')}-${String(s.getDate()).padStart(2, '0')}`; }
+    function getCurrentTimeHHMM() { const n = new Date(); return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`; }
+    function addDaysToISO(dateISO, offsetDays) {
+      const d = new Date(dateISO + 'T12:00:00');
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
     function getTripTotalWeeks(trip) {
       const todayMidnight = new Date(getEffectiveTravelDateISO() + 'T00:00:00');
       const startObj = trip?.startDate ? new Date(trip.startDate + 'T00:00:00') : todayMidnight;
@@ -743,7 +850,7 @@
       const tasks = trip.tasks || [];
       document.getElementById('ov-tasks-badge').textContent = `${tasks.filter(t => t.done).length}/${tasks.length}`;
       document.getElementById('ov-tasks-list').innerHTML = tasks.map(t => `<div class="inner-box rounded-2xl px-3 py-2 flex items-center justify-between"><button type="button" onclick="toggleTask('${t.id}')" class="flex items-center gap-2 flex-1 text-right"><span class="w-5 h-5 rounded-lg border flex items-center justify-center ${t.done ? 'bg-emerald-500 text-slate-950 font-black' : 'border-slate-600 text-transparent'} text-xs">✓</span><span class="text-xs ${t.done ? 'line-through text-slate-500' : 'text-slate-100'}">${t.text}</span></button><button type="button" onclick="deleteTask('${t.id}')" class="text-slate-500 text-xs">✕</button></div>`).join('');
-      document.getElementById('ov-recent-list').innerHTML = [...(trip.expenses || [])].reverse().slice(0, 5).map(e => { const c = CATEGORIES[e.category] || CATEGORIES.shopping; return `<div onclick="openExpenseModal('${e.id}')" class="inner-box rounded-2xl px-3.5 py-2.5 flex items-center justify-between cursor-pointer"><span class="text-sm font-black text-amber-400 num">${fmtILS(e.amountILS)}</span><div class="flex items-center gap-2"><div class="text-right"><div class="text-xs font-extrabold text-white">${e.title}</div><div class="text-[10px] text-slate-400">${c.label} • ${e.date}</div></div><span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm" style="background:${c.color}22;border:1px solid ${c.color}55;">${c.icon}</span></div></div>`; }).join('');
+      document.getElementById('ov-recent-list').innerHTML = [...(trip.expenses || [])].reverse().slice(0, 5).map(e => { const c = CATEGORIES[e.category] || CATEGORIES.shopping; return `<div onclick="openExpenseModal('${e.id}')" class="inner-box rounded-2xl px-3.5 py-2.5 flex items-center justify-between cursor-pointer"><span class="text-sm font-black text-amber-400 num">${fmtILS(e.amountILS)}</span><div class="flex items-center gap-2"><div class="text-right"><div class="text-xs font-extrabold text-white">${e.title}</div><div class="text-[10px] text-slate-400">${c.label} • ${e.date}${e.time ? ` • <span class="num text-slate-300">${e.time}</span>` : ''}</div></div><span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm" style="background:${c.color}22;border:1px solid ${c.color}55;">${c.icon}</span></div></div>`; }).join('');
     }
 
     function animateAndShiftWeek(dir) { const tr = getActiveTrip(), { totalWeeks } = getTripTotalWeeks(tr), nxt = weekPageOffset + dir; if (nxt < 0 || nxt >= totalWeeks) return; weekPageOffset = nxt; renderOverview(tr); const el = document.getElementById('ov-daily-chart'); el.classList.remove('week-slide-left', 'week-slide-right'); void el.offsetWidth; el.classList.add(dir > 0 ? 'week-slide-right' : 'week-slide-left'); }
@@ -772,7 +879,7 @@
       document.getElementById('jr-month-sum').textContent = fmtILS(sum); document.getElementById('jr-calendar-grid').innerHTML = html;
       const list = (trip.expenses || []).filter(e => e.date === state.selectedDate), tot = list.reduce((s, e) => s + Number(e.amountILS || 0), 0);
       document.getElementById('jr-day-total-top').textContent = fmtILS(tot); document.getElementById('jr-selected-date-label').textContent = `הוצאות בתאריך ${state.selectedDate}`; document.getElementById('jr-selected-date-sum').textContent = fmtILS(tot);
-      document.getElementById('jr-day-list').innerHTML = list.map(e => `<div onclick="openExpenseModal('${e.id}')" class="inner-box rounded-2xl p-3 flex justify-between cursor-pointer"><span class="text-amber-400 font-black num">${fmtILS(e.amountILS)}</span><span class="text-xs font-bold">${e.title}</span></div>`).join('') || '<div class="text-center text-xs text-slate-400 py-2">אין הוצאות בתאריך זה</div>';
+      document.getElementById('jr-day-list').innerHTML = list.map(e => `<div onclick="openExpenseModal('${e.id}')" class="inner-box rounded-2xl p-3 flex items-center justify-between cursor-pointer"><span class="text-amber-400 font-black num">${fmtILS(e.amountILS)}</span><div class="text-right"><div class="text-xs font-bold text-white">${e.title}</div>${e.time ? `<div class="text-[10px] text-slate-400 num">🕒 ${e.time}</div>` : ''}</div></div>`).join('') || '<div class="text-center text-xs text-slate-400 py-2">אין הוצאות בתאריך זה</div>';
     }
 
     function renderBreakdown(trip) {
@@ -787,23 +894,207 @@
     }
 
     // MAP & ROUTE
-    let mbMap = null, lfMap = null, usingFallbackMap = false, mbMarkers = [], lfMarkers = [], gpsWatchId = null, currentMapCategoryFilter = 'all', showMapRouteLine = true, lfRoutePolyline = null, mapSearchDebounce = null, poiFetchDebounce = null, lastPoiFetchKey = '', poiAbortController = null;
-    function haversineMeters(lat1, lon1, lat2, lon2) { const R = 6371000, r = d => d * Math.PI / 180, a = Math.sin(r(lat2 - lat1) / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(r(lon2 - lon1) / 2) ** 2; return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)); }
-    function updateMapRouteStatsUI() { const s = getActiveTrip()?.routeStats || { totalMeters: 0, walkMeters: 0, driveMeters: 0 }; document.getElementById('map-stat-total-km').textContent = (s.totalMeters / 1000).toFixed(2); document.getElementById('map-stat-walk-km').textContent = (s.walkMeters / 1000).toFixed(2); document.getElementById('map-stat-drive-km').textContent = (s.driveMeters / 1000).toFixed(2); }
-    function recordGPSRoutePoint(lat, lng, accuracy = 25, speedMps = null, timestamp = null) {
-      if (!nativeApkPrefs.locationPermEnabled || accuracy > 120) return; const tr = getActiveTrip(); if (!tr) return;
-      tr.routeTrack = tr.routeTrack || []; tr.routeMeta = tr.routeMeta || []; tr.routeStats = tr.routeStats || { totalMeters: 0, walkMeters: 0, driveMeters: 0 };
-      const ts = timestamp || Date.now(), last = tr.routeTrack[tr.routeTrack.length - 1];
-      if (last) { const dist = haversineMeters(last[1], last[0], lat, lng); if (dist < 8) return; const kmh = speedMps != null ? speedMps * 3.6 : 0; if (kmh <= 200) { tr.routeStats.totalMeters += dist; if (kmh >= 12) tr.routeStats.driveMeters += dist; else tr.routeStats.walkMeters += dist; } }
-      tr.routeTrack.push([Number(lng.toFixed(6)), Number(lat.toFixed(6))]); tr.routeMeta.push({ ts }); saveAppState(); updateMapRouteStatsUI(); if (state.activeTab === 'map' && showMapRouteLine) drawTripRouteLine(tr.routeTrack);
+    let mbMap = null, lfMap = null, lfTileLayer = null, usingFallbackMap = false, mbMarkers = [], lfMarkers = [], mbLiveGpsMarker = null, lfLiveGpsMarker = null, gpsWatchId = null, currentMapCategoryFilter = 'all', showMapRouteLine = true, lfRoutePolyline = null, lfRouteCasing = null, mapSearchDebounce = null, poiFetchDebounce = null, lastPoiFetchKey = '', poiAbortController = null;
+    let smoothedLivePos = null;
+
+    function openInGoogleMaps(name, lat, lng) {
+      const q = (name && String(name).trim()) ? `${String(name).trim()} ${lat},${lng}` : `${lat},${lng}`;
+      const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+      try {
+        if (window.TripSpendNative && typeof window.TripSpendNative.openExternalUrl === 'function') {
+          window.TripSpendNative.openExternalUrl(url);
+          return;
+        }
+      } catch {}
+      try {
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (win) return;
+      } catch {}
+      try {
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch {
+        window.location.href = url;
+      }
     }
-    function toggleMapRouteLine() { showMapRouteLine = !showMapRouteLine; drawTripRouteLine(getActiveTrip()?.routeTrack || []); }
+
+    function haversineMeters(lat1, lon1, lat2, lon2) { const R = 6371000, r = d => d * Math.PI / 180, a = Math.sin(r(lat2 - lat1) / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(r(lon2 - lon1) / 2) ** 2; return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)); }
+
+    function recalculateRouteStats(tr) {
+      if (!tr) return;
+      const track = tr.routeTrack || [];
+      const meta = tr.routeMeta || [];
+      let totalMeters = 0, walkMeters = 0, driveMeters = 0;
+      for (let i = 1; i < track.length; i++) {
+        const prev = track[i - 1], curr = track[i];
+        const dist = haversineMeters(prev[1], prev[0], curr[1], curr[0]);
+        const prevTs = meta[i - 1]?.ts, currTs = meta[i]?.ts;
+        const dtSec = (prevTs && currTs && currTs > prevTs) ? (currTs - prevTs) / 1000 : null;
+        const storedKmh = typeof meta[i]?.kmh === 'number' ? meta[i].kmh : null;
+        const kmh = storedKmh !== null ? storedKmh : (dtSec && dtSec > 0 ? (dist / dtSec) * 3.6 : 0);
+        if (kmh > 220) continue;
+        totalMeters += dist;
+        if (kmh >= 12) driveMeters += dist;
+        else walkMeters += dist;
+      }
+      tr.routeStats = { totalMeters, walkMeters, driveMeters };
+    }
+
+    function updateMapRouteStatsUI() {
+      const s = getActiveTrip()?.routeStats || { totalMeters: 0, walkMeters: 0, driveMeters: 0 };
+      document.getElementById('map-stat-total-km').textContent = (s.totalMeters / 1000).toFixed(2);
+      document.getElementById('map-stat-walk-km').textContent = (s.walkMeters / 1000).toFixed(2);
+      document.getElementById('map-stat-drive-km').textContent = (s.driveMeters / 1000).toFixed(2);
+    }
+
+    function updateLiveGPSMarker(lat, lng, accuracy = 15) {
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+      const acc = Number.isFinite(accuracy) ? accuracy : 20;
+      if (acc > 50 && smoothedLivePos) return;
+
+      if (!smoothedLivePos) {
+        smoothedLivePos = { lat, lng, ts: Date.now() };
+      } else {
+        const now = Date.now();
+        const dist = haversineMeters(smoothedLivePos.lat, smoothedLivePos.lng, lat, lng);
+        const dtSec = Math.max(0.2, (now - smoothedLivePos.ts) / 1000);
+        const jumpKmh = (dist / dtSec) * 3.6;
+        if (dist > 350 && jumpKmh > 220) return;
+        const alpha = dist < 4 ? 0.22 : (dist < 15 ? 0.55 : 0.85);
+        smoothedLivePos = {
+          lat: smoothedLivePos.lat + (lat - smoothedLivePos.lat) * alpha,
+          lng: smoothedLivePos.lng + (lng - smoothedLivePos.lng) * alpha,
+          ts: now
+        };
+      }
+
+      document.getElementById('gps-live-dot')?.classList.remove('hidden');
+      const dLat = smoothedLivePos.lat, dLng = smoothedLivePos.lng;
+
+      if (!usingFallbackMap && mbMap) {
+        if (!mbLiveGpsMarker) {
+          const el = document.createElement('div');
+          el.className = 'relative flex items-center justify-center pointer-events-none';
+          el.style.width = '28px'; el.style.height = '28px';
+          el.innerHTML = `<span class="gps-pulse-ring absolute w-7 h-7 rounded-full bg-sky-400/40"></span><span style="width:14px;height:14px;border-radius:9999px;background:#0ea5e9;border:2.5px solid #ffffff;box-shadow:0 0 10px rgba(14,165,233,0.9);position:relative;z-index:2;"></span>`;
+          mbLiveGpsMarker = new mapboxgl.Marker({ element: el, anchor: 'center' }).setLngLat([dLng, dLat]).addTo(mbMap);
+        } else {
+          mbLiveGpsMarker.setLngLat([dLng, dLat]);
+        }
+      } else if (usingFallbackMap && lfMap && typeof L !== 'undefined') {
+        if (!lfLiveGpsMarker) {
+          const icon = L.divIcon({
+            className: '',
+            html: `<div style="position:relative;width:28px;height:28px;display:flex;align-items:center;justify-content:center;"><span class="gps-pulse-ring" style="position:absolute;width:28px;height:28px;border-radius:9999px;background:rgba(56,189,248,0.4);"></span><span style="width:14px;height:14px;border-radius:9999px;background:#0ea5e9;border:2.5px solid #ffffff;box-shadow:0 0 10px rgba(14,165,233,0.9);position:relative;z-index:2;"></span></div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+          });
+          lfLiveGpsMarker = L.marker([dLat, dLng], { icon, interactive: false, zIndexOffset: 1000 }).addTo(lfMap);
+        } else {
+          lfLiveGpsMarker.setLatLng([dLat, dLng]);
+        }
+      }
+    }
+
+    function recordGPSRoutePoint(lat, lng, accuracy = 20, speedMps = null, timestamp = null) {
+      if (!nativeApkPrefs.locationPermEnabled) return;
+      const acc = Number.isFinite(accuracy) ? accuracy : 25;
+      updateLiveGPSMarker(lat, lng, acc);
+      if (acc > 45) return;
+      const tr = getActiveTrip(); if (!tr) return;
+      tr.routeTrack = tr.routeTrack || []; tr.routeMeta = tr.routeMeta || []; tr.routeStats = tr.routeStats || { totalMeters: 0, walkMeters: 0, driveMeters: 0 };
+      const ts = timestamp || Date.now(), last = tr.routeTrack[tr.routeTrack.length - 1], lastMeta = tr.routeMeta[tr.routeMeta.length - 1];
+      let kmh = 0;
+      if (last) {
+        const dist = haversineMeters(last[1], last[0], lat, lng);
+        const minStep = Math.max(6, Math.min(14, acc * 0.45));
+        if (dist < minStep) return;
+        const dtSec = lastMeta?.ts ? Math.max(0.5, (ts - lastMeta.ts) / 1000) : null;
+        const calcKmh = dtSec ? (dist / dtSec) * 3.6 : 0;
+        kmh = (typeof speedMps === 'number' && Number.isFinite(speedMps) && speedMps >= 0) ? speedMps * 3.6 : calcKmh;
+        if (kmh > 220 || (dist > 500 && dtSec !== null && dtSec < 3)) return;
+        tr.routeStats.totalMeters += dist;
+        if (kmh >= 12) tr.routeStats.driveMeters += dist;
+        else tr.routeStats.walkMeters += dist;
+      }
+      tr.routeTrack.push([Number(lng.toFixed(6)), Number(lat.toFixed(6))]);
+      tr.routeMeta.push({ ts, kmh: Number(kmh.toFixed(1)), acc: Math.round(acc) });
+      saveAppState();
+      updateMapRouteStatsUI();
+      if (state.activeTab === 'map' && showMapRouteLine) drawTripRouteLine(tr.routeTrack);
+    }
+
+    function updateRouteToggleButtonUI() {
+      const btn = document.getElementById('btn-map-route');
+      if (btn) {
+        if (showMapRouteLine) {
+          btn.className = 'px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/45 text-sky-300 text-[10px] font-extrabold shrink-0';
+          btn.textContent = '👁️ מסלול GPS';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-full bg-[#081222]/88 border border-slate-600/80 text-slate-400 text-[10px] font-extrabold shrink-0';
+          btn.textContent = '🙈 מסלול מוסתר';
+        }
+      }
+      const eyeBtn = document.getElementById('btn-map-route-eye');
+      if (eyeBtn) {
+        if (showMapRouteLine) {
+          eyeBtn.className = 'w-10 h-10 rounded-2xl bg-[#081222]/90 border border-sky-400/50 text-sky-400 flex items-center justify-center shadow-xl backdrop-blur-xl';
+          eyeBtn.title = 'הסתר קו עקיבה מהמפה (ממשיך להקליט ברקע)';
+          eyeBtn.innerHTML = '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+        } else {
+          eyeBtn.className = 'w-10 h-10 rounded-2xl bg-[#081222]/90 border border-slate-700/80 text-slate-400 flex items-center justify-center shadow-xl backdrop-blur-xl';
+          eyeBtn.title = 'הצג קו עקיבה על המפה';
+          eyeBtn.innerHTML = '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+        }
+      }
+    }
+
+    function toggleMapRouteLine() {
+      showMapRouteLine = !showMapRouteLine;
+      updateRouteToggleButtonUI();
+      drawTripRouteLine(getActiveTrip()?.routeTrack || []);
+      showToast(showMapRouteLine ? 'קו העקיבה הוצג על המפה ✓' : 'קו העקיבה הוסתר (ממשיך להקליט ברקע ✓)');
+    }
+
     function drawTripRouteLine(list) {
+      if (lfRouteCasing && lfMap) { lfMap.removeLayer(lfRouteCasing); lfRouteCasing = null; }
       if (lfRoutePolyline && lfMap) { lfMap.removeLayer(lfRoutePolyline); lfRoutePolyline = null; }
-      if (!usingFallbackMap && mbMap) { try { if (mbMap.getLayer('tripspend-route-line')) mbMap.removeLayer('tripspend-route-line'); if (mbMap.getSource('tripspend-route-src')) mbMap.removeSource('tripspend-route-src'); } catch {} }
+      if (!usingFallbackMap && mbMap) {
+        try {
+          if (mbMap.getLayer('tripspend-route-line')) mbMap.removeLayer('tripspend-route-line');
+          if (mbMap.getLayer('tripspend-route-casing')) mbMap.removeLayer('tripspend-route-casing');
+          if (mbMap.getSource('tripspend-route-src')) mbMap.removeSource('tripspend-route-src');
+        } catch {}
+      }
       if (!showMapRouteLine || !list || list.length < 2) return;
-      if (!usingFallbackMap && mbMap) { try { mbMap.addSource('tripspend-route-src', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: list } } }); mbMap.addLayer({ id: 'tripspend-route-line', type: 'line', source: 'tripspend-route-src', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ef4444', 'line-width': 3, 'line-opacity': 0.55 } }); } catch {} }
-      else if (usingFallbackMap && lfMap && typeof L !== 'undefined') lfRoutePolyline = L.polyline(list.map(c => [c[1], c[0]]), { color: '#ef4444', weight: 3, opacity: 0.55 }).addTo(lfMap);
+      if (!usingFallbackMap && mbMap) {
+        try {
+          mbMap.addSource('tripspend-route-src', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: list } } });
+          mbMap.addLayer({
+            id: 'tripspend-route-casing',
+            type: 'line',
+            source: 'tripspend-route-src',
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: { 'line-color': state.mapTheme === 'light' ? '#0369a1' : '#082f49', 'line-width': 6.5, 'line-opacity': 0.72 }
+          });
+          mbMap.addLayer({
+            id: 'tripspend-route-line',
+            type: 'line',
+            source: 'tripspend-route-src',
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: { 'line-color': state.mapTheme === 'light' ? '#0284c7' : '#38bdf8', 'line-width': 3.4, 'line-opacity': 0.96 }
+          });
+        } catch {}
+      } else if (usingFallbackMap && lfMap && typeof L !== 'undefined') {
+        const latlngs = list.map(c => [c[1], c[0]]);
+        lfRouteCasing = L.polyline(latlngs, { color: state.mapTheme === 'light' ? '#0369a1' : '#082f49', weight: 6.5, opacity: 0.72, lineCap: 'round', lineJoin: 'round' }).addTo(lfMap);
+        lfRoutePolyline = L.polyline(latlngs, { color: state.mapTheme === 'light' ? '#0284c7' : '#38bdf8', weight: 3.4, opacity: 0.96, lineCap: 'round', lineJoin: 'round' }).addTo(lfMap);
+      }
     }
 
     const GOOGLE_POI_SVG_PATHS = {
@@ -875,14 +1166,13 @@
             if (!e.features || !e.features.length) return;
             const f = e.features[0], p = f.properties, [lng, lat] = f.geometry.coordinates;
             const safeJsTitle = String(p.name).replace(/'/g, "\\'");
-            const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name)}`;
             new mapboxgl.Popup({ offset: 14 }).setLngLat([lng, lat]).setHTML(`
               <div style="text-align:right;min-width:185px;">
                 <div style="font-size:10px;color:${p.textColor};font-weight:800;">${p.categoryLabel}</div>
                 <div style="font-size:13px;font-weight:900;color:#fff;margin:2px 0 8px;">${p.name}</div>
                 <div style="display:flex;gap:6px;">
                   <button type="button" onclick="openExpenseFromPoi('${safeJsTitle}', '${p.expCat}', ${lat}, ${lng})" style="flex:1;padding:7px 8px;border-radius:10px;background:#fbbf24;color:#050b14;font-size:11px;font-weight:900;border:none;cursor:pointer;">+ רשום הוצאה</button>
-                  <a href="${gmapsUrl}" target="_blank" rel="noopener" style="padding:7px 9px;border-radius:10px;background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.45);color:#7dd3fc;font-size:11px;font-weight:800;text-decoration:none;display:flex;align-items:center;">Google ↗</a>
+                  <button type="button" onclick="openInGoogleMaps('${safeJsTitle}', ${lat}, ${lng})" style="padding:7px 9px;border-radius:10px;background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.45);color:#7dd3fc;font-size:11px;font-weight:800;cursor:pointer;display:flex;align-items:center;">Google ↗</button>
                 </div>
               </div>
             `).addTo(map);
@@ -965,17 +1255,89 @@
       } catch {}
     }
 
+    function applyLightHebrewTheme(map) {
+      try {
+        const style = map.getStyle();
+        if (!style || !style.layers) return;
+        style.layers.forEach(layer => {
+          if (layer.type === 'symbol' && layer.layout && layer.layout['text-field']) {
+            map.setLayoutProperty(layer.id, 'text-field', ['coalesce', ['get', 'name_he'], ['get', 'name'], ['get', 'name_en']]);
+          }
+        });
+      } catch {}
+    }
+
+    function applyCurrentMapTheme(map) {
+      if (state.mapTheme === 'light') applyLightHebrewTheme(map);
+      else applyDayOneHebrewTheme(map);
+    }
+
+    function updateMapThemeButtonUI() {
+      const btn = document.getElementById('btn-map-theme-toggle');
+      if (!btn) return;
+      btn.textContent = state.mapTheme === 'light' ? '🌙' : '☀️';
+      btn.title = state.mapTheme === 'light' ? 'עבור למפה כהה' : 'עבור למפה רגילה';
+    }
+
+    function toggleMapTheme() {
+      state.mapTheme = state.mapTheme === 'light' ? 'dark' : 'light';
+      saveAppState();
+      updateMapThemeButtonUI();
+      const token = normalizeMapboxToken(state.mapboxToken || DEFAULT_MAPBOX_TOKEN);
+      if (!usingFallbackMap && mbMap) {
+        const styleUrl = state.mapTheme === 'light' ? 'mapbox://styles/mapbox/streets-v12' : 'mapbox://styles/mapbox/navigation-night-v1';
+        mbMap.once('style.load', () => {
+          applyCurrentMapTheme(mbMap);
+          registerGooglePoiIconsAndLayers(mbMap);
+          drawTripRouteLine(getActiveTrip()?.routeTrack || []);
+          lastPoiFetchKey = '';
+          fetchNearbyGoogleStylePOIs();
+        });
+        mbMap.setStyle(styleUrl);
+      } else if (usingFallbackMap && lfMap && typeof L !== 'undefined') {
+        if (lfTileLayer) lfMap.removeLayer(lfTileLayer);
+        const tileStyle = state.mapTheme === 'light' ? 'streets-v12' : 'navigation-night-v1';
+        lfTileLayer = L.tileLayer(`https://api.mapbox.com/styles/v1/mapbox/${tileStyle}/tiles/512/{z}/{x}/{y}@2x?access_token=${encodeURIComponent(token)}`, { tileSize: 512, zoomOffset: -1, maxZoom: 20 }).addTo(lfMap);
+        drawTripRouteLine(getActiveTrip()?.routeTrack || []);
+      }
+      showToast(state.mapTheme === 'light' ? 'מפה רגילה פעילה ☀️' : 'מפה כהה פעילה 🌙');
+    }
+
     function activateLeafletFallback(token) {
       usingFallbackMap = true; document.getElementById('mapbox-container').classList.add('hidden'); document.getElementById('leaflet-fallback-container').classList.remove('hidden');
-      if (!lfMap && typeof L !== 'undefined') { lfMap = L.map('leaflet-fallback-container', { center: [21.032, 105.8515], zoom: 14, zoomControl: false, attributionControl: false }); L.tileLayer(`https://api.mapbox.com/styles/v1/mapbox/navigation-night-v1/tiles/512/{z}/{x}/{y}@2x?access_token=${encodeURIComponent(token)}`, { tileSize: 512, zoomOffset: -1, maxZoom: 20 }).addTo(lfMap); }
-      setTimeout(() => { lfMap?.invalidateSize(); renderMapExpensePins(); }, 100);
+      updateMapThemeButtonUI(); updateRouteToggleButtonUI();
+      const tileStyle = state.mapTheme === 'light' ? 'streets-v12' : 'navigation-night-v1';
+      if (!lfMap && typeof L !== 'undefined') {
+        lfMap = L.map('leaflet-fallback-container', { center: [21.032, 105.8515], zoom: 14, zoomControl: false, attributionControl: false });
+        lfTileLayer = L.tileLayer(`https://api.mapbox.com/styles/v1/mapbox/${tileStyle}/tiles/512/{z}/{x}/{y}@2x?access_token=${encodeURIComponent(token)}`, { tileSize: 512, zoomOffset: -1, maxZoom: 20 }).addTo(lfMap);
+      }
+      setTimeout(() => { lfMap?.invalidateSize(); renderMapExpensePins(); if (state.liveGPS) updateLiveGPSMarker(state.liveGPS.lat, state.liveGPS.lng, state.liveGPS.accuracy); startLiveGPSTracking(false); }, 100);
     }
     function initAndRefreshMapbox() {
       const token = normalizeMapboxToken(state.mapboxToken || DEFAULT_MAPBOX_TOKEN);
+      updateMapThemeButtonUI(); updateRouteToggleButtonUI();
       if (usingFallbackMap || typeof mapboxgl === 'undefined' || !mapboxgl.supported()) { activateLeafletFallback(token); return; }
       mapboxgl.accessToken = token;
-      if (!mbMap) { try { mbMap = new mapboxgl.Map({ container: 'mapbox-container', style: 'mapbox://styles/mapbox/navigation-night-v1', center: [105.8515, 21.032], zoom: 14.5, pitch: 35, attributionControl: false }); mbMap.on('style.load', () => applyDayOneHebrewTheme(mbMap)); mbMap.on('load', () => { applyDayOneHebrewTheme(mbMap); mbMap.resize(); registerGooglePoiIconsAndLayers(mbMap); renderMapExpensePins(); fetchNearbyGoogleStylePOIs(); startLiveGPSTracking(false); }); mbMap.on('moveend', schedulePoiDiscovery); mbMap.on('error', () => { if (!mbMap.loaded()) activateLeafletFallback(token); }); } catch { activateLeafletFallback(token); } }
-      else setTimeout(() => { mbMap.resize(); registerGooglePoiIconsAndLayers(mbMap); renderMapExpensePins(); fetchNearbyGoogleStylePOIs(); }, 100);
+      const styleUrl = state.mapTheme === 'light' ? 'mapbox://styles/mapbox/streets-v12' : 'mapbox://styles/mapbox/navigation-night-v1';
+      if (!mbMap) {
+        try {
+          mbMap = new mapboxgl.Map({ container: 'mapbox-container', style: styleUrl, center: [105.8515, 21.032], zoom: 14.5, pitch: 35, attributionControl: false });
+          mbMap.on('style.load', () => applyCurrentMapTheme(mbMap));
+          mbMap.on('load', () => {
+            applyCurrentMapTheme(mbMap); mbMap.resize(); registerGooglePoiIconsAndLayers(mbMap); renderMapExpensePins();
+            if (state.liveGPS) updateLiveGPSMarker(state.liveGPS.lat, state.liveGPS.lng, state.liveGPS.accuracy);
+            fetchNearbyGoogleStylePOIs(); startLiveGPSTracking(false);
+          });
+          mbMap.on('moveend', schedulePoiDiscovery);
+          mbMap.on('error', () => { if (!mbMap.loaded()) activateLeafletFallback(token); });
+        } catch { activateLeafletFallback(token); }
+      } else {
+        setTimeout(() => {
+          mbMap.resize(); registerGooglePoiIconsAndLayers(mbMap); renderMapExpensePins();
+          if (state.liveGPS) updateLiveGPSMarker(state.liveGPS.lat, state.liveGPS.lng, state.liveGPS.accuracy);
+          fetchNearbyGoogleStylePOIs();
+        }, 100);
+      }
     }
 
     function setMapCategoryFilter(k) { currentMapCategoryFilter = k; renderMapExpensePins(); }
@@ -988,7 +1350,7 @@
       filtered.forEach(exp => {
         if (typeof exp.lat !== 'number' || typeof exp.lng !== 'number') return;
         const c = CATEGORIES[exp.category] || CATEGORIES.shopping;
-        const html = `<div style="text-align:right"><div style="font-weight:900">${c.icon} ${exp.title}</div><div style="color:#fbbf24;font-weight:900">${fmtILS(exp.amountILS)}</div></div>`;
+        const html = `<div style="text-align:right"><div style="font-weight:900">${c.icon} ${exp.title}</div><div style="color:#fbbf24;font-weight:900">${fmtILS(exp.amountILS)}</div>${exp.date || exp.time ? `<div style="font-size:10px;color:#94a3b8;margin-top:2px;">${exp.date || ''}${exp.time ? ` • 🕒 ${exp.time}` : ''}</div>` : ''}</div>`;
         if (!usingFallbackMap && mbMap) {
           const el = document.createElement('div'); el.className = 'cursor-pointer flex flex-col items-center';
           el.innerHTML = `<div style="width:36px;height:36px;border-radius:9999px;background:#070f1d;border:2.5px solid ${c.color};display:flex;align-items:center;justify-content:center;font-size:17px">${c.icon}</div><div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:11px solid ${c.color};margin-top:-2px"></div>`;
@@ -997,7 +1359,7 @@
           const icon = L.divIcon({ className: '', html: `<div style="display:flex;flex-direction:column;align-items:center"><div style="width:32px;height:32px;border-radius:9999px;background:#070f1d;border:2.5px solid ${c.color};display:flex;align-items:center;justify-content:center">${c.icon}</div><div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid ${c.color};margin-top:-2px"></div></div>`, iconSize: [32, 42], iconAnchor: [16, 40] });
           lfMarkers.push(L.marker([exp.lat, exp.lng], { icon }).addTo(lfMap).bindPopup(html));
         }
-        chips.push(`<button type="button" onclick="flyToMapExpense(${exp.lng},${exp.lat})" class="shrink-0 px-3 py-2 rounded-2xl bg-[#081222]/92 border border-slate-700/80 text-right flex items-center gap-2"><span>${c.icon}</span><div><div class="text-[11px] font-extrabold text-white truncate max-w-[100px]">${exp.title}</div><div class="text-[11px] font-black text-amber-400 num">${fmtILS(exp.amountILS)}</div></div></button>`);
+        chips.push(`<button type="button" onclick="flyToMapExpense(${exp.lng},${exp.lat})" class="shrink-0 px-3 py-2 rounded-2xl bg-[#081222]/92 border border-slate-700/80 text-right flex items-center gap-2"><span>${c.icon}</span><div><div class="text-[11px] font-extrabold text-white truncate max-w-[100px]">${exp.title}</div><div class="text-[11px] font-black text-amber-400 num">${fmtILS(exp.amountILS)}${exp.time ? ` <span class="text-[9px] text-slate-400 font-bold">• ${exp.time}</span>` : ''}</div></div></button>`);
       });
       document.getElementById('map-bottom-chips').innerHTML = chips.join('');
       drawTripRouteLine(tr.routeTrack || []); updateMapRouteStatsUI();
@@ -1006,8 +1368,16 @@
     function fitMapToAllExpenses() { const c = (getActiveTrip()?.expenses || []).find(e => typeof e.lat === 'number'); if (c) flyToMapExpense(c.lng, c.lat); }
     function startLiveGPSTracking(centerNow = false) {
       if (!nativeApkPrefs.locationPermEnabled || !navigator.geolocation) return;
-      if (centerNow) navigator.geolocation.getCurrentPosition(p => { recordGPSRoutePoint(p.coords.latitude, p.coords.longitude, p.coords.accuracy, p.coords.speed, p.timestamp); flyToMapExpense(p.coords.longitude, p.coords.latitude); });
-      if (gpsWatchId === null) gpsWatchId = navigator.geolocation.watchPosition(p => recordGPSRoutePoint(p.coords.latitude, p.coords.longitude, p.coords.accuracy, p.coords.speed, p.timestamp), () => {}, { enableHighAccuracy: true });
+      const gpsOpts = { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 };
+      const handlePos = (p, shouldCenter) => {
+        const { latitude, longitude, accuracy, speed } = p.coords;
+        state.liveGPS = { lat: latitude, lng: longitude, accuracy: accuracy || 15, ts: p.timestamp || Date.now() };
+        saveAppState();
+        recordGPSRoutePoint(latitude, longitude, accuracy, speed, p.timestamp);
+        if (shouldCenter) flyToMapExpense(longitude, latitude);
+      };
+      if (centerNow) navigator.geolocation.getCurrentPosition(p => handlePos(p, true), () => showToast('לא ניתן לקבל מיקום GPS כרגע'), gpsOpts);
+      if (gpsWatchId === null) gpsWatchId = navigator.geolocation.watchPosition(p => handlePos(p, false), () => {}, gpsOpts);
     }
     function stopLiveGPSTracking() { if (gpsWatchId !== null && navigator.geolocation) { navigator.geolocation.clearWatch(gpsWatchId); gpsWatchId = null; } }
     function centerMapOnLiveGPS() { startLiveGPSTracking(true); }
@@ -1065,10 +1435,40 @@
 
     function openRouteEditorModal() { const tr = getActiveTrip(), s = tr.routeStats || { totalMeters: 0, walkMeters: 0, driveMeters: 0 }; document.getElementById('route-editor-summary').textContent = `${(tr.routeTrack || []).length} נקודות • ${(s.totalMeters / 1000).toFixed(2)} ק״מ`; document.getElementById('route-editor-list').innerHTML = (tr.routeTrack || []).map((pt, i) => `<div class="inner-box rounded-xl px-3 py-2 flex justify-between text-xs"><button type="button" onclick="deleteRoutePoint(${i})" class="text-rose-300 font-black">✕</button><span class="num">${pt[1].toFixed(5)}, ${pt[0].toFixed(5)}</span></div>`).reverse().join(''); document.getElementById('route-editor-modal').classList.remove('hidden'); }
     function closeRouteEditorModal() { document.getElementById('route-editor-modal').classList.add('hidden'); }
-    function deleteRoutePoint(i) { const tr = getActiveTrip(); tr.routeTrack.splice(i, 1); saveAppState(); openRouteEditorModal(); renderMapExpensePins(); }
-    function undoLastRoutePoint() { const tr = getActiveTrip(); tr.routeTrack.pop(); saveAppState(); openRouteEditorModal(); renderMapExpensePins(); }
-    function trimRouteJumpGlitches() { showToast('לא נמצאו קפיצות חריגות'); }
-    function clearAllRouteTrack() { const tr = getActiveTrip(); tr.routeTrack = []; tr.routeStats = { totalMeters: 0, walkMeters: 0, driveMeters: 0 }; saveAppState(); openRouteEditorModal(); renderMapExpensePins(); }
+    function deleteRoutePoint(i) { const tr = getActiveTrip(); tr.routeTrack.splice(i, 1); if (tr.routeMeta && tr.routeMeta.length > i) tr.routeMeta.splice(i, 1); recalculateRouteStats(tr); saveAppState(); openRouteEditorModal(); renderMapExpensePins(); }
+    function undoLastRoutePoint() { const tr = getActiveTrip(); tr.routeTrack.pop(); if (tr.routeMeta) tr.routeMeta.pop(); recalculateRouteStats(tr); saveAppState(); openRouteEditorModal(); renderMapExpensePins(); }
+    function trimRouteJumpGlitches() {
+      const tr = getActiveTrip();
+      const track = tr.routeTrack || [], meta = tr.routeMeta || [];
+      if (track.length < 3) { showToast('לא נמצאו קפיצות חריגות'); return; }
+      const cleanTrack = [track[0]], cleanMeta = [meta[0] || { ts: Date.now() }];
+      let removed = 0;
+      for (let i = 1; i < track.length; i++) {
+        const prev = cleanTrack[cleanTrack.length - 1], curr = track[i];
+        const prevMeta = cleanMeta[cleanMeta.length - 1], currMeta = meta[i] || {};
+        const dist = haversineMeters(prev[1], prev[0], curr[1], curr[0]);
+        const dtSec = (prevMeta?.ts && currMeta?.ts && currMeta.ts > prevMeta.ts) ? (currMeta.ts - prevMeta.ts) / 1000 : null;
+        const kmh = dtSec ? (dist / dtSec) * 3.6 : 0;
+        if ((dtSec !== null && kmh > 220) || (dist > 800 && (dtSec === null || dtSec < 10))) {
+          removed++;
+          continue;
+        }
+        cleanTrack.push(curr);
+        cleanMeta.push(currMeta);
+      }
+      if (removed > 0) {
+        tr.routeTrack = cleanTrack;
+        tr.routeMeta = cleanMeta;
+        recalculateRouteStats(tr);
+        saveAppState();
+        openRouteEditorModal();
+        renderMapExpensePins();
+        showToast(`נוקו ${removed} קפיצות GPS חריגות ✓`);
+      } else {
+        showToast('לא נמצאו קפיצות חריגות ✓');
+      }
+    }
+    function clearAllRouteTrack() { const tr = getActiveTrip(); tr.routeTrack = []; tr.routeMeta = []; tr.routeStats = { totalMeters: 0, walkMeters: 0, driveMeters: 0 }; saveAppState(); openRouteEditorModal(); renderMapExpensePins(); }
 
     function populateExpenseCurrencySelect(trip) {
       const sel = document.getElementById('exp-currency-mode'), dest = trip.currency || 'VND';
@@ -1103,23 +1503,108 @@
       }, 220);
     }
     async function resolveExpenseLocationQuery() { onExpenseLocationInput(); }
+    function toggleSplitDaysUI() {
+      const enabled = document.getElementById('exp-split-toggle')?.checked;
+      document.getElementById('exp-split-controls')?.classList.toggle('hidden', !enabled);
+      updateSplitPreview();
+    }
+    function updateSplitPreview() {
+      const preview = document.getElementById('exp-split-preview');
+      if (!preview) return;
+      const enabled = document.getElementById('exp-split-toggle')?.checked;
+      if (!enabled) { preview.textContent = ''; return; }
+      const tr = getActiveTrip();
+      const amt = parseFloat(document.getElementById('exp-amount')?.value) || 0;
+      const cur = document.getElementById('exp-currency-mode')?.value || tr.currency;
+      const days = Math.max(2, Math.min(90, parseInt(document.getElementById('exp-split-days')?.value, 10) || 2));
+      const curRate = cur === tr.currency ? tr.ratePerILS : (CURRENCY_META[cur]?.defaultRatePerILS || 1);
+      const totalILS = cur === 'ILS' ? amt : amt / curRate;
+      const perDayILS = totalILS / days;
+      const perDayLocal = perDayILS * tr.ratePerILS;
+      preview.textContent = `ליום אחד: ${fmtILS(perDayILS)} (${fmtLocal(perDayLocal, tr.currency)}) × ${days} ימים`;
+    }
     function openExpenseModal(id = null, defaultDate = null) {
       const tr = getActiveTrip(); populateExpenseCurrencySelect(tr); window._pendingExpenseCoords = null; document.getElementById('exp-edit-id').value = id || '';
-      if (id) { const e = tr.expenses.find(x => x.id === id); if (e) { document.getElementById('exp-title').value = e.title; document.getElementById('exp-amount').value = e.amountLocal; document.getElementById('exp-category').value = e.category; document.getElementById('exp-date').value = e.date; document.getElementById('exp-location').value = e.location || ''; if (typeof e.lat === 'number') window._pendingExpenseCoords = { lat: e.lat, lng: e.lng }; document.getElementById('exp-delete-btn').classList.remove('hidden'); } }
-      else { document.getElementById('exp-title').value = ''; document.getElementById('exp-amount').value = ''; document.getElementById('exp-date').value = defaultDate || state.selectedDate || '2026-12-12'; document.getElementById('exp-location').value = ''; document.getElementById('exp-delete-btn').classList.add('hidden'); }
+      const splitWrap = document.getElementById('exp-split-wrap');
+      const splitToggle = document.getElementById('exp-split-toggle');
+      const splitDays = document.getElementById('exp-split-days');
+      if (splitToggle) splitToggle.checked = false;
+      if (splitDays) splitDays.value = 2;
+      document.getElementById('exp-split-controls')?.classList.add('hidden');
+      if (id) {
+        if (splitWrap) splitWrap.classList.add('hidden');
+        const e = tr.expenses.find(x => x.id === id);
+        if (e) {
+          document.getElementById('exp-title').value = e.title;
+          document.getElementById('exp-amount').value = e.amountLocal;
+          document.getElementById('exp-category').value = e.category;
+          document.getElementById('exp-date').value = e.date;
+          document.getElementById('exp-time').value = e.time || getCurrentTimeHHMM();
+          document.getElementById('exp-location').value = e.location || '';
+          if (typeof e.lat === 'number') window._pendingExpenseCoords = { lat: e.lat, lng: e.lng };
+          document.getElementById('exp-delete-btn').classList.remove('hidden');
+        }
+      } else {
+        if (splitWrap) splitWrap.classList.remove('hidden');
+        document.getElementById('exp-title').value = '';
+        document.getElementById('exp-amount').value = '';
+        document.getElementById('exp-date').value = defaultDate || state.selectedDate || '2026-12-12';
+        document.getElementById('exp-time').value = getCurrentTimeHHMM();
+        document.getElementById('exp-location').value = '';
+        document.getElementById('exp-delete-btn').classList.add('hidden');
+      }
+      updateSplitPreview();
       document.getElementById('expense-modal').classList.remove('hidden');
     }
     function closeExpenseModal() { document.getElementById('expense-modal').classList.add('hidden'); }
     function saveExpenseForm(e) {
-      e.preventDefault(); const tr = getActiveTrip(), id = document.getElementById('exp-edit-id').value, title = document.getElementById('exp-title').value.trim(), amt = parseFloat(document.getElementById('exp-amount').value) || 0, cur = document.getElementById('exp-currency-mode').value;
-      const curRate = cur === tr.currency ? tr.ratePerILS : (CURRENCY_META[cur]?.defaultRatePerILS || 1), amountILS = cur === 'ILS' ? amt : amt / curRate, amountLocal = amountILS * tr.ratePerILS;
-      const obj = { title, amountILS, amountLocal, category: document.getElementById('exp-category').value, date: document.getElementById('exp-date').value, location: document.getElementById('exp-location').value.trim(), ...(window._pendingExpenseCoords || {}) };
-      if (id) Object.assign(tr.expenses.find(x => x.id === id) || {}, obj); else tr.expenses.push({ id: 'exp_' + Date.now(), ...obj });
+      e.preventDefault();
+      const tr = getActiveTrip();
+      const id = document.getElementById('exp-edit-id').value;
+      const title = document.getElementById('exp-title').value.trim();
+      const amt = parseFloat(document.getElementById('exp-amount').value) || 0;
+      const cur = document.getElementById('exp-currency-mode').value;
+      const curRate = cur === tr.currency ? tr.ratePerILS : (CURRENCY_META[cur]?.defaultRatePerILS || 1);
+      const amountILS = cur === 'ILS' ? amt : amt / curRate;
+      const amountLocal = amountILS * tr.ratePerILS;
+      const baseDate = document.getElementById('exp-date').value;
+      const expTime = document.getElementById('exp-time').value || getCurrentTimeHHMM();
+      const category = document.getElementById('exp-category').value;
+      const location = document.getElementById('exp-location').value.trim();
+      const coords = window._pendingExpenseCoords || {};
+
+      if (id) {
+        Object.assign(tr.expenses.find(x => x.id === id) || {}, { title, amountILS, amountLocal, category, date: baseDate, time: expTime, location, ...coords });
+      } else {
+        const shouldSplit = document.getElementById('exp-split-toggle')?.checked;
+        const splitDays = shouldSplit ? Math.max(2, Math.min(90, parseInt(document.getElementById('exp-split-days')?.value, 10) || 2)) : 1;
+        if (shouldSplit && splitDays > 1) {
+          const splitGroupId = 'grp_' + Date.now();
+          const perDayILS = amountILS / splitDays;
+          const perDayLocal = amountLocal / splitDays;
+          for (let i = 0; i < splitDays; i++) {
+            tr.expenses.push({
+              id: `exp_${Date.now()}_${i}`,
+              splitGroupId,
+              title: `${title} (יום ${i + 1} מתוך ${splitDays})`,
+              amountILS: perDayILS,
+              amountLocal: perDayLocal,
+              category,
+              date: addDaysToISO(baseDate, i),
+              time: expTime,
+              location,
+              ...coords
+            });
+          }
+        } else {
+          tr.expenses.push({ id: 'exp_' + Date.now(), title, amountILS, amountLocal, category, date: baseDate, time: expTime, location, ...coords });
+        }
+      }
       saveAppState(); closeExpenseModal(); renderAll(); if (state.activeTab === 'map') renderMapExpensePins();
       if (!id) {
         const snap = computeDailyBudgetSnapshot(tr);
         const leftToday = Math.max(0, snap.allowedTodayILS - snap.spentTodayILS);
-        sendSystemAppNotification(`💳 הוצאה חדשה (${tr.name})`, `${title}: ${fmtILS(amountILS)} (${fmtLocal(amountLocal, tr.currency)}) • נשאר להיום: ${fmtILS(leftToday)}`);
+        sendSystemAppNotification(`💳 הוצאה חדשה (${tr.name})`, `${title}: ${fmtILS(amountILS)} (${fmtLocal(amountLocal, tr.currency)}) • ${expTime} • נשאר להיום: ${fmtILS(leftToday)}`);
       }
       checkDailyBudgetOverageNotification(); showToast('ההוצאה נשמרה ✓');
     }
@@ -1138,7 +1623,7 @@
     function convertCalcFromBottom() { const v = parseFloat(document.getElementById('calc-ils-input').value), f = document.getElementById('calc-from-currency').value, t = document.getElementById('calc-to-currency').value; document.getElementById('calc-local-input').value = isNaN(v) ? '' : Number((v / (getCurrencyRatePerILS(t) / getCurrencyRatePerILS(f))).toFixed(2)); }
     function useCalcAmountInNewExpense() { const v = parseFloat(document.getElementById('calc-local-input').value) || 0; closeCurrencyCalcModal(); openExpenseModal(null); if (v > 0) document.getElementById('exp-amount').value = v; }
 
-    function setLocationPermissionToggle(en) { nativeApkPrefs.locationPermEnabled = !!en; saveNativeApkPrefs(); document.getElementById('apk-loc-status-badge').textContent = en ? '● קולט קו אדום' : '○ כבוי'; if (en) startLiveGPSTracking(false); else stopLiveGPSTracking(); }
+    function setLocationPermissionToggle(en) { nativeApkPrefs.locationPermEnabled = !!en; saveNativeApkPrefs(); document.getElementById('apk-loc-status-badge').textContent = en ? '● קולט מסלול GPS' : '○ כבוי'; if (en) startLiveGPSTracking(false); else stopLiveGPSTracking(); }
     function setNotificationListenerToggle(en) { nativeApkPrefs.notificationListenerEnabled = !!en; saveNativeApkPrefs(); }
     function setAppAlertsToggle(en) { nativeApkPrefs.appAlertsEnabled = !!en; saveNativeApkPrefs(); }
     function renderSettings(tr) {
@@ -1222,6 +1707,7 @@
         const dateISO = (typeof timestampIso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(timestampIso))
           ? timestampIso
           : getEffectiveTravelDateISO();
+        const expTime = getCurrentTimeHHMM();
 
         const expObj = {
           id: 'gw_' + Date.now(),
@@ -1230,6 +1716,7 @@
           amountLocal,
           category,
           date: dateISO,
+          time: expTime,
           location: (useLat !== null && useLng !== null) ? `${parsed.merchant} (${useLat.toFixed(4)}, ${useLng.toFixed(4)})` : 'Google Wallet'
         };
         if (useLat !== null && useLng !== null) {
@@ -1269,3 +1756,4 @@
   </script>
 </body>
 </html>
+```
