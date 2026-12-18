@@ -20,25 +20,41 @@ jobs:
 
       - name: Generate Android launcher icons from TripSpend logo
         run: |
-          python3 - << 'PY'
-          import os
+          set -e
+          SRC=""
+          for p in \
+            "app/src/main/assets/logo.jpg" \
+            "app/src/main/assets/logo.png" \
+            "watermarked_img_12965650626281233498.jpg" \
+            "1797629175632.png"
+          do
+            if [ -f "$p" ]; then
+              SRC="$p"
+              break
+            fi
+          done
+
+          if [ -z "$SRC" ]; then
+            echo "Logo file not found in app/src/main/assets/logo.jpg"
+            exit 1
+          fi
+
+          mkdir -p \
+            app/src/main/res/mipmap-mdpi \
+            app/src/main/res/mipmap-hdpi \
+            app/src/main/res/mipmap-xhdpi \
+            app/src/main/res/mipmap-xxhdpi \
+            app/src/main/res/mipmap-xxxhdpi
+
+          if python3 -c "import PIL" 2>/dev/null || \
+             (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil && python3 -c "import PIL" 2>/dev/null) || \
+             (pip3 install --break-system-packages -q pillow && python3 -c "import PIL" 2>/dev/null); then
+            python3 - "$SRC" << 'PY'
+          import sys
           from pathlib import Path
-          try:
-              from PIL import Image
-          except ImportError:
-              os.system("pip install -q pillow")
-              from PIL import Image
+          from PIL import Image
 
-          src_candidates = [
-              Path("app/src/main/assets/logo.jpg"),
-              Path("app/src/main/assets/logo.png"),
-              Path("watermarked_img_12965650626281233498.jpg"),
-              Path("1797629175632.png"),
-          ]
-          src = next((p for p in src_candidates if p.exists()), None)
-          if not src:
-              raise SystemExit("Logo file not found in app/src/main/assets/logo.jpg")
-
+          src = Path(sys.argv[1])
           img = Image.open(src).convert("RGBA")
           sizes = {
               "mipmap-mdpi": 48,
@@ -55,6 +71,26 @@ jobs:
               resized.save(out_dir / "ic_launcher_round.png")
           print(f"Generated launcher icons from {src}")
           PY
+          elif command -v ffmpeg >/dev/null 2>&1; then
+            for pair in "mipmap-mdpi:48" "mipmap-hdpi:72" "mipmap-xhdpi:96" "mipmap-xxhdpi:144" "mipmap-xxxhdpi:192"; do
+              folder="${pair%%:*}"
+              px="${pair##*:}"
+              ffmpeg -y -loglevel error -i "$SRC" -vf "scale=${px}:${px}" "app/src/main/res/${folder}/ic_launcher.png"
+              cp "app/src/main/res/${folder}/ic_launcher.png" "app/src/main/res/${folder}/ic_launcher_round.png"
+            done
+          elif command -v convert >/dev/null 2>&1; then
+            for pair in "mipmap-mdpi:48" "mipmap-hdpi:72" "mipmap-xhdpi:96" "mipmap-xxhdpi:144" "mipmap-xxxhdpi:192"; do
+              folder="${pair%%:*}"
+              px="${pair##*:}"
+              convert "$SRC" -resize "${px}x${px}!" "app/src/main/res/${folder}/ic_launcher.png"
+              cp "app/src/main/res/${folder}/ic_launcher.png" "app/src/main/res/${folder}/ic_launcher_round.png"
+            done
+          else
+            for folder in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              cp "$SRC" "app/src/main/res/${folder}/ic_launcher.png"
+              cp "$SRC" "app/src/main/res/${folder}/ic_launcher_round.png"
+            done
+          fi
 
       - name: Setup Android Manifest & Kotlin Bridge
         run: |
